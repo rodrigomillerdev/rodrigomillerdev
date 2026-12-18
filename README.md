@@ -136,8 +136,13 @@ Machine Learning and Deep Learning applied to Computer Vision, focused on detect
 ### GitHub
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=rodrigomillerdev&layout=compact&langs_count=8&bg_color=00000000&title_color=00E676&icon_color=00E676&text_color=8B949E&hide_border=true" alt="Top languages" />
+  <img src="./assets/stats/overview.svg" width="100%" alt="GitHub activity: contributions, public repositories, languages, code size and recent projects" />
 </p>
+<p align="center">
+  <img src="./assets/stats/languages.svg" width="100%" alt="Languages across public repositories, overall and per repository" />
+</p>
+
+<p align="center"><sub>Updated daily by a GitHub Action · <a href="./scripts/stats.py">how it is measured</a></sub></p>
 
 <img src="./assets/divider.svg" width="100%" alt="" />
 
