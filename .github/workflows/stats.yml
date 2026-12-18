@@ -1,0 +1,43 @@
+name: Profile stats
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # todo dia, 06:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/stats.py", ".github/workflows/stats.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate cards
+        run: python scripts/stats.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit if changed
+        run: |
+          git add assets/stats
+          if git diff --cached --quiet; then
+            echo "Cards unchanged."
+            exit 0
+          fi
+          git -c user.name="Rodrigo Miller" \
+              -c user.email="103972616+rodrigomillerdev@users.noreply.github.com" \
+              commit -m "Update profile stats"
+          git push
