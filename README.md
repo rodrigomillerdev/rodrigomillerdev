@@ -139,7 +139,7 @@ Machine Learning and Deep Learning applied to Computer Vision, focused on detect
   <img src="./assets/stats/overview.svg" width="100%" alt="GitHub activity: contributions, public repositories, languages, code size and recent projects" />
 </p>
 <p align="center">
-  <img src="./assets/stats/languages.svg" width="100%" alt="Languages across public repositories, overall and per repository" />
+  <img src="./assets/stats/languages.svg" width="100%" alt="Languages across projects, overall and per repository" />
 </p>
 
 <p align="center"><sub>Updated daily by a GitHub Action · <a href="./scripts/stats.py">how it is measured</a></sub></p>

@@ -31,6 +31,12 @@ OTHER = "#6E7681"
 TOP_LANGS = 5
 HEATMAP_MIN_ACTIVE_DAYS = 30
 
+# ojevision is the public showcase of a project whose source is in a private repository,
+# which the workflow token cannot read. File sizes in bytes, measured on 2026-12-29.
+PRIVATE_SOURCE = {
+    "ojevision": {"JavaScript": 423500, "CSS": 80377, "HTML": 24081},
+}
+
 
 # --------------------------------------------------------------------------- data
 def api(path: str, raw: bool = False):
@@ -80,7 +86,7 @@ def collect():
         langs = api(f"repos/{USER}/{r['name']}/languages")
         if "Jupyter Notebook" in langs:
             langs["Jupyter Notebook"] = notebook_text_bytes(r["name"], r["default_branch"])
-        langs = {k: v for k, v in langs.items() if v > 0}
+        langs = {k: v for k, v in langs.items() if v > 0} or dict(PRIVATE_SOURCE.get(r["name"], {}))
         per_repo.append({"name": r["name"], "langs": langs, "pushed": r["pushed_at"],
                          "stars": r["stargazers_count"], "desc": r["description"] or "",
                          "lang": r["language"] or ""})
@@ -171,7 +177,7 @@ def overview_card(per_repo, days, created_at, has_calendar=True):
         ("CONTRIBUTIONS", f"{total:,}".replace(",", ".") if has_calendar else "—", "last 12 months"),
         ("PUBLIC REPOS", f"{len(per_repo)}", "original work, no forks"),
         ("LANGUAGES", f"{len(langs)}", "across all repositories"),
-        ("CODE", fmt_bytes(code), "measured by GitHub Linguist"),
+        ("CODE", fmt_bytes(code), "public and private source"),
     ]
     if active >= HEATMAP_MIN_ACTIVE_DAYS:
         kpis[2] = ("STREAK", f"{current} d", f"longest {longest} d")
@@ -312,9 +318,9 @@ def languages_card(per_repo):
             x += w + 2
         b.append("</g>")
 
-    b.append(f'<text class="m" x="28" y="{H - 22}">Bytes per language from GitHub Linguist · '
-             f'Jupyter counts cell code and text, not outputs</text>')
-    return svg(W, H, "".join(b), "Languages used across public repositories")
+    b.append(f'<text class="m" x="28" y="{H - 22}">Bytes from GitHub Linguist · Jupyter without outputs · '
+             f'ojevision: private source, by file size</text>')
+    return svg(W, H, "".join(b), "Languages used across projects")
 
 
 def main():
